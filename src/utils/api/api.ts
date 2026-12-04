@@ -11,7 +11,11 @@ export const JSONHeader = {
         httpReqHeaders.contentType.valueApplicationJSON,
 };
 
-export type Endpoint = {
-    path: string;
+export type Endpoint<TPathParams = void> = {
+    path: TPathParams extends void ? string : (params: TPathParams) => string;
     method: string;
 };
+
+export const endpointPath = <TPathParams = void>(
+    endpoint: Endpoint<TPathParams>
+) => endpoint;
