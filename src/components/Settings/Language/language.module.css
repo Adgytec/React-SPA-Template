@@ -1,0 +1,4 @@
+.language {
+    display: grid;
+    gap: var(--md-sys-layout-space-16);
+}
