@@ -20,6 +20,7 @@ export const Language = () => {
             <p>{t("language.description")}</p>
 
             <Select
+                aria-label={t("language.heading")}
                 selectionMode="single"
                 allowsEmptyCollection={false}
                 shouldCloseOnSelect={false}

@@ -13,6 +13,7 @@ import { useMemo } from "react";
 import { DialogTrigger } from "react-aria-components";
 import { useTSettings } from "@/hooks/translations";
 import { Language } from "../Language";
+import { Theme } from "../Theme";
 import type { SettingsProps } from "./types";
 
 export const Settings: React.FC<SettingsProps> = ({ children }) => {
@@ -51,7 +52,9 @@ export const Settings: React.FC<SettingsProps> = ({ children }) => {
                             </TabList>
 
                             <TabPanels>
-                                <TabPanel id={ids.theme}></TabPanel>
+                                <TabPanel id={ids.theme}>
+                                    <Theme />
+                                </TabPanel>
 
                                 <TabPanel id={ids.language}>
                                     <Language />

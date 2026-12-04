@@ -14,8 +14,8 @@ i18n.use(Backend)
         load: "languageOnly",
         fallbackLng: defaultLanguage,
         supportedLngs: supportedLanguageKeys,
-        ns: "common/utils",
-        defaultNS: "common/utils",
+        ns: "common/errors/base",
+        defaultNS: "common/errors/base",
         backend: {
             loadPath: env.VITE_TRANSLATION_CDN,
             crossDomain: true,
