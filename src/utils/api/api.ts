@@ -1,4 +1,4 @@
-import { httpReqHeaders } from "@adgytec/adgytec-web-utils";
+import { Headers, MimeTypes } from "http-constants-ts";
 import urlJoin from "url-join";
 import { env } from "@/env";
 
@@ -7,8 +7,7 @@ export const createEndpoint = (path: string) => {
 };
 
 export const JSONHeader = {
-    [httpReqHeaders.contentType.key]:
-        httpReqHeaders.contentType.valueApplicationJSON,
+    [Headers.CONTENT_TYPE]: MimeTypes.APPLICATION_JSON,
 };
 
 export type Endpoint<TPathParams = void> = {

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import clsx from "clsx";
 import { LinkButton } from "@/components/Link";
 import { Settings } from "@/components/Settings";
 
@@ -8,12 +9,14 @@ export const Route = createFileRoute("/")({
 
 function RouteComponent() {
     return (
-        <>
-            Index
+        <div className={clsx("preview")}>
+            <p>Index</p>
+
             <LinkButton to="/home" color="elevated">
-                home
+                Home
             </LinkButton>
+
             <Settings />
-        </>
+        </div>
     );
 }

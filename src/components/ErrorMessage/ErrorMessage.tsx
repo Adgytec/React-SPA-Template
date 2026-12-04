@@ -1,5 +1,3 @@
-"use client";
-
 import type { ErrorDetails } from "@adgytec/adgytec-web-utils";
 import { useTCommonErrors } from "@/hooks/translations";
 

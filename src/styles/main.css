@@ -4,6 +4,10 @@
     --md-sys-typescale-font-brand: "Cabinet Grotesk", system-ui, sans-serif;
     --md-sys-typescale-font-plain: "Satoshi", system-ui, sans-serif;
 
+    --md-sys-typescale-weight-regular: 500;
+    --md-sys-typescale-weight-medium: 600;
+    --md-sys-typescale-weight-bold: 700;
+
     caret-color: var(--md-sys-color-primary);
     accent-color: var(--md-sys-color-primary);
 
@@ -14,9 +18,15 @@ body {
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-background);
 
-    font-family: var(--md-sys-typescale-body-medium-font);
-    font-weight: var(--md-sys-typescale-body-medium-weight);
-    font-size: var(--md-sys-typescale-body-medium-size);
-    line-height: var(--md-sys-typescale-body-medium-line-height);
-    letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+    padding: var(--md-sys-layout-window-size-medium-margin);
+}
+
+.preview {
+    display: flex;
+    gap: var(--md-sys-layout-space-16);
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
 }

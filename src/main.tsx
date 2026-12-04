@@ -6,8 +6,7 @@ import { routeTree } from "./routeTree.gen.ts";
 import "@/i18n/i18n.ts";
 
 // styles
-import "@/styles/core/theme/base/base.css";
-import "@/styles/core/core.css";
+import "@adgytec/adgytec-web-ui-components/styles/core.css";
 import "@/styles/main.css";
 
 import { ApplicationProvider } from "./components/ApplicationProvider/ApplicationProvider";
