@@ -50,7 +50,56 @@ export const Theme = () => {
             <p>{t("theme.description")}</p>
 
             <div className={clsx(styles["theme-item"])}>
-                <Heading>Colors</Heading>
+                <Heading>{t("theme.mode.heading")}</Heading>
+
+                <ConnectedButtonGroup
+                    aria-label={t("theme.mode.heading")}
+                    selectionMode="single"
+                    color="tonal"
+                    selectedKeys={new Set([ternaryDarkMode])}
+                    onSelectionChange={(keys) => {
+                        if (keys.size > 0) {
+                            setTernaryDarkMode([...keys][0] as TernaryDarkMode);
+                        }
+                    }}
+                >
+                    {themes.map((theme) => (
+                        <ConnectedButton key={theme.value} id={theme.value}>
+                            {t(`theme.mode.${theme.value}`)}
+                        </ConnectedButton>
+                    ))}
+                </ConnectedButtonGroup>
+            </div>
+
+            <div className={clsx(styles["theme-item"])}>
+                <Heading>{t("theme.variant")}</Heading>
+
+                <Select
+                    aria-label={t("theme.variant")}
+                    shouldCloseOnSelect={false}
+                    value={variant}
+                    onChange={(key) => {
+                        if (key === null || !isVariant(key)) return;
+                        setVariant(key);
+                    }}
+                >
+                    <SelectTrigger variant="outlined" />
+                    <SelectPopover>
+                        <SelectList items={schemes}>
+                            {(scheme) => (
+                                <SelectItem
+                                    key={scheme.value}
+                                    id={scheme.value}
+                                    label={scheme.label}
+                                />
+                            )}
+                        </SelectList>
+                    </SelectPopover>
+                </Select>
+            </div>
+
+            <div className={clsx(styles["theme-item"])}>
+                <Heading>{t("theme.colors")}</Heading>
 
                 <ColorPicker
                     value={color}
@@ -75,7 +124,7 @@ export const Theme = () => {
 
                     <ColorField
                         variant="outlined"
-                        aria-label="custom-color"
+                        aria-label={t("theme.customColor")}
                         leading={
                             <FieldNode>
                                 <ColorSwatch shape="square" />
@@ -86,59 +135,10 @@ export const Theme = () => {
             </div>
 
             <div className={clsx(styles["theme-item"])}>
-                <Heading>Variant</Heading>
-
-                <Select
-                    aria-label="Scheme"
-                    shouldCloseOnSelect={false}
-                    placeholder="Select scheme"
-                    value={variant}
-                    onChange={(key) => {
-                        if (!key || !isVariant(key)) return;
-                        setVariant(key);
-                    }}
-                >
-                    <SelectTrigger variant="outlined" />
-                    <SelectPopover>
-                        <SelectList items={schemes}>
-                            {(scheme) => (
-                                <SelectItem
-                                    key={scheme.value}
-                                    id={scheme.value}
-                                    label={scheme.label}
-                                />
-                            )}
-                        </SelectList>
-                    </SelectPopover>
-                </Select>
-            </div>
-
-            <div className={clsx(styles["theme-item"])}>
-                <Heading>Mode</Heading>
-
-                <ConnectedButtonGroup
-                    selectionMode="single"
-                    color="tonal"
-                    selectedKeys={new Set([ternaryDarkMode])}
-                    onSelectionChange={(keys) => {
-                        if (keys.size > 0) {
-                            setTernaryDarkMode([...keys][0] as TernaryDarkMode);
-                        }
-                    }}
-                >
-                    {themes.map((theme) => (
-                        <ConnectedButton key={theme.value} id={theme.value}>
-                            {t(`theme.${theme.value}`)}
-                        </ConnectedButton>
-                    ))}
-                </ConnectedButtonGroup>
-            </div>
-
-            <div className={clsx(styles["theme-item"])}>
-                <Heading>{t("contrast.heading")}</Heading>
+                <Heading>{t("theme.contrast")}</Heading>
 
                 <CenteredSlider
-                    aria-label={t("contrast.heading")}
+                    aria-label={t("theme.contrast")}
                     value={contrast}
                     onChange={setContrast}
                     minValue={-1}
