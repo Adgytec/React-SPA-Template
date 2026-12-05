@@ -10,6 +10,9 @@ const TanstackQueryDevtools = lazy(
     () => import("../../integrations/tanstack-query/devtools")
 );
 
+/**
+ * Lazily renders TanStack Router and Query devtools in development builds only.
+ */
 export function Devtools() {
     if (!import.meta.env.DEV) {
         return null;

@@ -25,6 +25,13 @@ type HandleErrors = <TSchema extends z.ZodType = z.ZodType>(
     options?: HandleErrorsOptions<TSchema>
 ) => void;
 
+/**
+ * Parses an unknown error and dispatches it to form field handlers, custom action-error
+ * snackbars, or a fallback localized error snackbar.
+ *
+ * @param error - Unknown error value thrown by an API request or action.
+ * @param options - Optional handlers for form field validation errors, snackbar queue, and typed action errors.
+ */
 export const handleErrors: HandleErrors = (error, options) => {
     const parsedErr = parseError(error);
 

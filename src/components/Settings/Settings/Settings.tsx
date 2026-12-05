@@ -16,6 +16,11 @@ import { Language } from "../Language";
 import { Theme } from "../Theme";
 import type { SettingsProps } from "./types";
 
+/**
+ * Settings side sheet dialog containing tabbed theme and language controls.
+ *
+ * @param props.children - Trigger element wrapped by React Aria `DialogTrigger`.
+ */
 export const Settings: React.FC<SettingsProps> = ({ children }) => {
     const { t: tSettings } = useTSettings();
     const ids = useMemo(() => {

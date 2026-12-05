@@ -5,6 +5,9 @@ import {
 import { Variant } from "@material/material-color-utilities";
 import type { TernaryDarkMode } from "usehooks-ts";
 
+/**
+ * Preset Material 3 seed color swatches offered in theme settings.
+ */
 export const colors = [
     { label: "Adgytec Yellow", value: COLOR_ADGYTEC_YELLOW },
     { label: "Adgytec Blue", value: COLOR_ADGYTEC_BLUE },
@@ -25,6 +28,9 @@ export const colors = [
     { label: "Slate", value: "#475569" },
 ];
 
+/**
+ * Available Material 3 dynamic color scheme variants mapped to display labels.
+ */
 export const schemes = [
     { label: "Content", value: Variant.CONTENT },
     { label: "Expressive", value: Variant.EXPRESSIVE },
@@ -37,11 +43,20 @@ export const schemes = [
     { label: "Vibrant", value: Variant.VIBRANT },
 ];
 
+/**
+ * Supported color mode options (`system`, `light`, `dark`).
+ */
 export const themes = [
     { label: "System", value: "system" },
     { label: "Light", value: "light" },
     { label: "Dark", value: "dark" },
 ] satisfies { label: string; value: TernaryDarkMode }[];
 
+/**
+ * Type guard verifying whether an unknown value is a Material `Variant` enum value.
+ *
+ * @param value - Candidate scheme identifier.
+ * @returns `true` if `value` is a valid `Variant`.
+ */
 export const isVariant = (value: unknown): value is Variant =>
     Object.values(Variant).includes(value as Variant);

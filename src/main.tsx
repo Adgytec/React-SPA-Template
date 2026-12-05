@@ -14,6 +14,9 @@ import * as TanStackQueryProvider from "./integrations/tanstack-query/root-provi
 
 // Create a new router instance
 const TanStackQueryProviderContext = TanStackQueryProvider.getContext();
+/**
+ * Configured TanStack Router instance shared with the application root and type registry.
+ */
 export const router = createRouter({
     routeTree,
     context: {

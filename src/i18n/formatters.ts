@@ -48,6 +48,14 @@ const qualifiedLngFor = (lng: string) => {
     return lng;
 };
 
+/**
+ * Formats a numeric value using the resolved locale for `lng`.
+ *
+ * @param value - Number to format.
+ * @param lng - BCP 47 language code; defaults to {@link defaultLanguage}.
+ * @param options - Optional `Intl.NumberFormatOptions`.
+ * @returns Localized numeric string.
+ */
 export const number = (
     value: number,
     lng: string = defaultLanguage,
@@ -56,6 +64,14 @@ export const number = (
     return new Intl.NumberFormat(qualifiedLngFor(lng), options).format(value);
 };
 
+/**
+ * Formats a numeric value as currency using the resolved locale for `lng`.
+ *
+ * @param value - Monetary amount to format.
+ * @param lng - BCP 47 language code; defaults to {@link defaultLanguage}.
+ * @param options - Optional `Intl.NumberFormatOptions` (typically including `currency`).
+ * @returns Localized currency string.
+ */
 export const currency = (
     value: number,
     lng: string = defaultLanguage,
@@ -67,6 +83,14 @@ export const currency = (
     });
 };
 
+/**
+ * Formats a `Date` or timestamp using the resolved locale for `lng`.
+ *
+ * @param value - Date instance or Unix timestamp in milliseconds.
+ * @param lng - BCP 47 language code; defaults to {@link defaultLanguage}.
+ * @param options - Optional `Intl.DateTimeFormatOptions`.
+ * @returns Localized date/time string.
+ */
 export const datetime = (
     value: Date | number,
     lng: string = defaultLanguage,

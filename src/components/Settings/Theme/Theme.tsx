@@ -36,6 +36,10 @@ const Heading: React.FC<React.ComponentPropsWithRef<typeof AriaHeading>> = ({
     );
 };
 
+/**
+ * Theme customization panel exposing mode, Material 3 scheme variant, source color,
+ * and contrast level controls via `useTheme`.
+ */
 export const Theme = () => {
     const {
         sourceColor: { setValue: setColor, value: color },

@@ -32,4 +32,8 @@ i18n.services.formatter?.add("currency", currency);
 i18n.services.formatter?.add("datetime", datetime);
 i18n.services.formatter?.add("filesize", fileSize);
 
+/**
+ * Configured `i18next` singleton initialized with HTTP backend loading,
+ * browser language detection, React bindings, and custom value formatters.
+ */
 export default i18n;

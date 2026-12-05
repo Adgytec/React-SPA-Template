@@ -7,6 +7,13 @@ import type { ReactNode } from "react";
 import type z from "zod";
 import { ErrorMessage } from "./ErrorMessage";
 
+/**
+ * Renders an error returned from a route loader or query, matching optional typed
+ * `actionErrors` before falling back to a localized {@link ErrorMessage}.
+ *
+ * @param props.error - Unknown error thrown during loading.
+ * @param props.actionErrors - Optional Zod schema and custom renderer for action-specific error payloads.
+ */
 export const LoaderErrorMessage = <TSchema extends z.ZodType = z.ZodType>({
     error,
     actionErrors,

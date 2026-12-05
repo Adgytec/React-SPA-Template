@@ -7,4 +7,8 @@ const EnvSchema = z.object({
     VITE_TRANSLATION_TYPES: z.url(),
 });
 
+/**
+ * Validated runtime environment variables parsed from `import.meta.env`.
+ * Throws at startup if any required variable is missing or malformed.
+ */
 export const env = EnvSchema.parse(import.meta.env);

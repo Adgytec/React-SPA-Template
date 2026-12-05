@@ -5,6 +5,9 @@ import { SettingsIcon } from "lucide-react";
 import { LinkButton } from "@/components/Link";
 import { Settings } from "@/components/Settings";
 
+/**
+ * Home route (`/home`) rendering a starter preview with navigation and settings trigger.
+ */
 export const Route = createFileRoute("/home")({
     component: RouteComponent,
 });

@@ -11,6 +11,9 @@ import { useTSettings } from "@/hooks/translations";
 import { isValidLanguageKey, supportedLanguages } from "@/i18n/languages";
 import styles from "./language.module.css";
 
+/**
+ * Language selector panel allowing users to switch the active `i18next` locale.
+ */
 export const Language = () => {
     const { i18n } = useTranslation();
     const { t } = useTSettings();

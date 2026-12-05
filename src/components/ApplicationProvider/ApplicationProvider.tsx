@@ -9,6 +9,12 @@ import { type ReactNode, useEffect } from "react";
 import { I18nProvider } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
+/**
+ * Root application provider configuring snackbars, Material 3 theming,
+ * body typography, and React Aria locale context.
+ *
+ * @param props.children - Application content rendered inside the providers.
+ */
 export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
     children,
 }) => {
