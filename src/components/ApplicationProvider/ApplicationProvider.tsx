@@ -1,25 +1,24 @@
 import {
     COLOR_ADGYTEC_BLUE,
+    LoadingIndicator,
     SnackbarRegion,
     ThemeProvider,
     typography,
 } from "@adgytec/adgytec-web-ui-components";
 import clsx from "clsx";
-import { type ReactNode, useEffect } from "react";
-import { I18nProvider } from "react-aria-components";
-import { useTranslation } from "react-i18next";
+import { type ReactNode, Suspense, useEffect } from "react";
+import { AriaI18nBridge } from "./AriaI18nBridge";
+import styles from "./applicationProvider.module.css";
 
 /**
  * Root application provider configuring snackbars, Material 3 theming,
- * body typography, and React Aria locale context.
+ * body typography, Suspense loading indicator, and React Aria locale context.
  *
  * @param props.children - Application content rendered inside the providers.
  */
 export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
     children,
 }) => {
-    const { i18n } = useTranslation();
-
     useEffect(() => {
         document.body.classList.add(clsx(typography.bodyLarge));
 
@@ -35,9 +34,15 @@ export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
                     defaultSourceColor: COLOR_ADGYTEC_BLUE,
                 }}
             >
-                <I18nProvider locale={i18n.resolvedLanguage}>
-                    {children}
-                </I18nProvider>
+                <Suspense
+                    fallback={
+                        <div className={clsx(styles["loading-fallback"])}>
+                            <LoadingIndicator containment="contained" />
+                        </div>
+                    }
+                >
+                    <AriaI18nBridge>{children}</AriaI18nBridge>
+                </Suspense>
             </ThemeProvider>
         </SnackbarRegion>
     );

@@ -37,7 +37,10 @@ export const Language = () => {
                 <SelectTrigger />
 
                 <SelectPopover>
-                    <SelectList items={supportedLanguages}>
+                    <SelectList
+                        items={supportedLanguages}
+                        dependencies={[i18n.resolvedLanguage, t]}
+                    >
                         {(lang) => (
                             <SelectItem
                                 id={lang.key}

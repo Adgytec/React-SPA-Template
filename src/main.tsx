@@ -1,5 +1,5 @@
 import { createRouter, RouterProvider } from "@tanstack/react-router";
-import { StrictMode, Suspense } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { routeTree } from "./routeTree.gen.ts";
 
@@ -44,11 +44,9 @@ if (!rootElement) {
 createRoot(rootElement).render(
     <StrictMode>
         <TanStackQueryProvider.Provider {...TanStackQueryProviderContext}>
-            <Suspense fallback={null}>
-                <ApplicationProvider>
-                    <RouterProvider router={router} />
-                </ApplicationProvider>
-            </Suspense>
+            <ApplicationProvider>
+                <RouterProvider router={router} />
+            </ApplicationProvider>
         </TanStackQueryProvider.Provider>
     </StrictMode>
 );
