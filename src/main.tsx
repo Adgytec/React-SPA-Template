@@ -1,9 +1,10 @@
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { routeTree } from "./routeTree.gen.ts";
 
+import "aws-amplify/auth/enable-oauth-listener";
 import "@/i18n/i18n.ts";
+import "@/integrations/amplify/amplify.ts";
 
 // styles
 import "@adgytec/adgytec-web-ui-components/styles/core.css";
@@ -11,29 +12,12 @@ import "@/styles/main.css";
 
 import { ApplicationProvider } from "./components/ApplicationProvider/ApplicationProvider";
 import * as TanStackQueryProvider from "./integrations/tanstack-query/root-provider";
+import {
+    router,
+    TanStackQueryProviderContext,
+} from "./integrations/tanstack-router/router";
 
-// Create a new router instance
-const TanStackQueryProviderContext = TanStackQueryProvider.getContext();
-/**
- * Configured TanStack Router instance shared with the application root and type registry.
- */
-export const router = createRouter({
-    routeTree,
-    context: {
-        ...TanStackQueryProviderContext,
-    },
-    defaultPreload: "intent",
-    scrollRestoration: true,
-    defaultStructuralSharing: true,
-    defaultPreloadStaleTime: 0,
-});
-
-// Register the router instance for type safety
-declare module "@tanstack/react-router" {
-    interface Register {
-        router: typeof router;
-    }
-}
+export { router };
 
 const rootElement = document.getElementById("root");
 

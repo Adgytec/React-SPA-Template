@@ -5,20 +5,26 @@ import {
     ThemeProvider,
     typography,
 } from "@adgytec/adgytec-web-ui-components";
+import { useQueryClient } from "@tanstack/react-query";
+import { Hub } from "aws-amplify/utils";
 import clsx from "clsx";
 import { type ReactNode, Suspense, useEffect } from "react";
+import { router } from "@/integrations/tanstack-router/router";
 import { AriaI18nBridge } from "./AriaI18nBridge";
 import styles from "./applicationProvider.module.css";
 
 /**
  * Root application provider configuring snackbars, Material 3 theming,
- * body typography, Suspense loading indicator, and React Aria locale context.
+ * body typography, Amplify auth Hub listener, Suspense loading indicator,
+ * and React Aria locale context.
  *
  * @param props.children - Application content rendered inside the providers.
  */
 export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
     children,
 }) => {
+    const queryClient = useQueryClient();
+
     useEffect(() => {
         document.body.classList.add(clsx(typography.bodyLarge));
 
@@ -26,6 +32,28 @@ export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
             document.body.classList.remove(clsx(typography.bodyLarge));
         };
     }, []);
+
+    useEffect(() => {
+        const stopListening = Hub.listen("auth", ({ payload }) => {
+            switch (payload.event) {
+                case "signedIn":
+                case "signedOut":
+                    queryClient.clear();
+                    void router.invalidate();
+                    break;
+                case "signInWithRedirect":
+                case "signInWithRedirect_failure":
+                case "tokenRefresh":
+                case "tokenRefresh_failure":
+                case "customOAuthState":
+                    break;
+            }
+        });
+
+        return () => {
+            stopListening();
+        };
+    }, [queryClient]);
 
     return (
         <SnackbarRegion>

@@ -24,6 +24,7 @@
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-router": "^1.170.46",
         "@types/react-transition-group": "^4.4.12",
+        "aws-amplify": "^6.22.2",
         "clsx": "^2.1.1",
         "http-constants-ts": "^1.0.8",
         "i18next": "^27.2.10",

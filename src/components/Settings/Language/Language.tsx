@@ -27,7 +27,7 @@ export const Language = () => {
                 selectionMode="single"
                 allowsEmptyCollection={false}
                 shouldCloseOnSelect={false}
-                value={i18n.language}
+                value={i18n.resolvedLanguage}
                 onChange={(key) => {
                     if (!key || !isValidLanguageKey(key)) return;
 
