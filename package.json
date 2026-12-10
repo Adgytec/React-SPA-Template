@@ -16,7 +16,7 @@
         "test": "node --import tsx --test tests/**/*.test.ts"
     },
     "dependencies": {
-        "@adgytec/adgytec-web-ui-components": "^2.6.2",
+        "@adgytec/adgytec-web-ui-components": "^2.6.3",
         "@adgytec/adgytec-web-utils": "^0.6.0",
         "@aws-sdk/client-s3": "^3.1185.0",
         "@aws-sdk/lib-storage": "^3.1185.0",
