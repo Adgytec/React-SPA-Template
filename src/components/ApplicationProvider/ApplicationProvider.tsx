@@ -8,7 +8,8 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { Hub } from "aws-amplify/utils";
 import clsx from "clsx";
-import { type ReactNode, Suspense, useEffect } from "react";
+import { type ReactNode, Suspense, useCallback, useEffect } from "react";
+import { RouterProvider } from "react-aria-components";
 import { router } from "@/integrations/tanstack-router/router";
 import { AriaI18nBridge } from "./AriaI18nBridge";
 import styles from "./applicationProvider.module.css";
@@ -55,6 +56,12 @@ export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
         };
     }, [queryClient]);
 
+    // React Aria interactive collection items (e.g. ListBoxItem) strip DOM onClick handlers
+    // and delegate link navigation through React Aria's RouterContext instead.
+    const handleAriaNavigate = useCallback((href: string) => {
+        void router.navigate({ href });
+    }, []);
+
     return (
         <SnackbarRegion>
             <ThemeProvider
@@ -69,7 +76,9 @@ export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
                         </div>
                     }
                 >
-                    <AriaI18nBridge>{children}</AriaI18nBridge>
+                    <RouterProvider navigate={handleAriaNavigate}>
+                        <AriaI18nBridge>{children}</AriaI18nBridge>
+                    </RouterProvider>
                 </Suspense>
             </ThemeProvider>
         </SnackbarRegion>

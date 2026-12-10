@@ -2,7 +2,6 @@ import { defaultLanguage, supportedLanguages } from "./languages";
 
 // https://phrase.com/blog/posts/localizing-react-apps-with-i18next/
 // reference from this article
-// these formatters are only meant to be used by i18next lib
 
 // cache for qualified lng for O(1) lookup
 const qualifiedCache = new Map<string, string>();
@@ -22,9 +21,12 @@ for (const { key, defaultRegion } of supportedLanguages) {
     fallbackRegionMap.set(key, `${key}-${defaultRegion}`);
 }
 
-// lang is always BCP 47 tag with only language value or lang-script value
-// always give priority to user preference even if lang with region is present in lower priority
-const qualifiedLngFor = (lng: string) => {
+/**
+ * Resolves a base BCP 47 language code to a region-qualified locale,
+ * preferring the user's `navigator.languages` and falling back to
+ * {@link supportedLanguages}' `defaultRegion`.
+ */
+export const qualifiedLngFor = (lng: string) => {
     // memoized
     const cached = qualifiedCache.get(lng);
     if (cached) return cached;
