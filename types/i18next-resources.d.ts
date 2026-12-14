@@ -8,6 +8,19 @@ export interface I18nResources {
         "code-expired": string;
         "auth-session-expired": string;
         "user-already-confirmed": string;
+        "invalid-password": string;
+        "not-authorized": string;
+        "password-reset-required": string;
+        "user-not-confirmed": string;
+        "code-delivery-failed": string;
+        "totp-enable-failed": string;
+        "totp-not-configured": string;
+        "alias-exists": string;
+        "invalid-parameter": string;
+        forbidden: string;
+        "too-many-failed-attempts": string;
+        "passkey-cancelled": string;
+        "passkey-not-supported": string;
     };
     "accounts/auth-card": {
         authStartHeading: string;
@@ -29,6 +42,213 @@ export interface I18nResources {
             empty: string;
         };
         "user-info": string;
+        appName: string;
+        nav: {
+            primaryAriaLabel: string;
+            sections: {
+                profile: string;
+                security: string;
+            };
+            items: {
+                profile: string;
+                edit: string;
+                email: string;
+                password: string;
+                mfa: string;
+                passkeys: string;
+            };
+            openMenuAriaLabel: string;
+            menuTooltip: string;
+            openSettingsAriaLabel: string;
+            settingsTooltip: string;
+            accountMenuAriaLabel: string;
+        };
+        requireAuth: {
+            eyebrow: string;
+            heading: string;
+            description: string;
+            highlights: {
+                email: string;
+                passwordAndMfa: string;
+                passkeys: string;
+            };
+            actionNote: string;
+            signIn: string;
+        };
+        authActions: {
+            signIn: string;
+            signOut: string;
+            copyIdToken: string;
+            idTokenMissing: string;
+            idTokenCopied: string;
+            idTokenCopyFailed: string;
+        };
+    };
+    "accounts/edit-profile": {
+        title: string;
+        description: string;
+        avatar: {
+            title: string;
+            description: string;
+            chooseButton: string;
+            changeButton: string;
+            uploadButton: string;
+            clearButton: string;
+            removeButton: string;
+            uploadingProgressAriaLabel: string;
+            uploadSuccess: string;
+            removedSuccess: string;
+            invalidFileType: string;
+            deleteModal: {
+                title: string;
+                confirmDescription: string;
+                cancel: string;
+                remove: string;
+            };
+        };
+        details: {
+            title: string;
+            description: string;
+            nameDescription: string;
+            dobDescription: string;
+            aboutPlaceholder: string;
+            saveButton: string;
+            updatedSuccess: string;
+        };
+    };
+    "accounts/security": {
+        common: {
+            loading: string;
+            retry: string;
+            cancel: string;
+            remove: string;
+            copied: string;
+            showField: string;
+            hideField: string;
+        };
+        routes: {
+            titles: {
+                email: string;
+                password: string;
+                mfa: string;
+                passkeys: string;
+            };
+        };
+        email: {
+            title: string;
+            description: string;
+            loading: string;
+            status: {
+                noEmail: string;
+                verified: string;
+                unverified: string;
+                ready: string;
+                verificationRequired: string;
+            };
+            passwordlessHeading: string;
+            verifiedDescription: string;
+            unverifiedDescription: string;
+            missingEmailDescription: string;
+            fieldLabel: string;
+            fieldPlaceholder: string;
+            sendCode: string;
+            codePromptWithDestination: string;
+            codePromptGeneric: string;
+            codePlaceholder: string;
+            verifyEmail: string;
+            resendCode: string;
+            codeSentWithDestination: string;
+            codeSentGeneric: string;
+            verifiedSuccess: string;
+        };
+        password: {
+            title: string;
+            description: string;
+            oldPasswordLabel: string;
+            newPasswordLabel: string;
+            newPasswordDescription: string;
+            confirmPasswordLabel: string;
+            submit: string;
+            updatedSuccess: string;
+        };
+        mfa: {
+            title: string;
+            description: string;
+            loading: string;
+            status: {
+                off: string;
+                preferred: string;
+                active_one: string;
+                active_other: string;
+            };
+            types: {
+                EMAIL: string;
+                TOTP: string;
+                SMS: string;
+            };
+            passwordlessNote: string;
+            emailOtp: {
+                heading: string;
+                readyDescription: string;
+                verifyFirstDescription: string;
+                toggleAriaLabel: string;
+            };
+            totp: {
+                heading: string;
+                description: string;
+                toggleAriaLabel: string;
+                reconfigure: string;
+                step1Title: string;
+                step1Description: string;
+                qrAlt: string;
+                manualSecretLabel: string;
+                copyKey: string;
+                setupUriLabel: string;
+                copyUri: string;
+                step2Title: string;
+                codeLabel: string;
+                codePlaceholder: string;
+                verifyAndEnable: string;
+                enabledSuccess: string;
+            };
+            preferred: {
+                label: string;
+                description: string;
+                none: string;
+            };
+            preferencesUpdatedSuccess: string;
+        };
+        passkeys: {
+            title: string;
+            description: string;
+            loading: string;
+            count_one: string;
+            count_other: string;
+            intro: string;
+            addButton: string;
+            emptyDescription: string;
+            listAriaLabel: string;
+            defaultTitle: string;
+            addedMeta: string;
+            idMeta: string;
+            defaultMeta: string;
+            removeTooltip: string;
+            removeAriaLabel: string;
+            deleteModal: {
+                title: string;
+                confirmDescription: string;
+                fallbackName: string;
+            };
+            removedSuccess: string;
+        };
+    };
+    "accounts/user-action-errors": {
+        "user-not-found": string;
+    };
+    "common/constraints": {
+        "max-user-groups": string;
+        "max-user-group-users": string;
+        "max-user-group-roles": string;
     };
     "common/do-auth": {
         heading: string;
@@ -170,6 +390,76 @@ export interface I18nResources {
         about: string;
         dob: string;
     };
+    "common/permissions": {
+        "invite-user": string;
+        "revoke-user-invite": string;
+        "list-user-invites-for-user": string;
+        "list-user-invites": string;
+        "list-users": string;
+        "get-user": string;
+        "remove-user": string;
+        "disable-user": string;
+        "enable-user": string;
+        "list-user-assigned-user-groups": string;
+        "create-user-group": string;
+        "update-user-group": string;
+        "get-user-group": string;
+        "delete-user-group": string;
+        "list-user-groups": string;
+        "add-user-to-user-group": string;
+        "remove-user-from-user-group": string;
+        "list-user-group-users": string;
+        "create-role": string;
+        "update-role": string;
+        "get-role": string;
+        "delete-role": string;
+        "list-roles": string;
+        "assign-role-to-user-group": string;
+        "remove-role-from-user-group": string;
+        "update-user-group-assigned-role-details": string;
+        "list-user-group-assigned-roles": string;
+        "list-role-assigned-user-groups": string;
+        "create-policy": string;
+        "update-policy": string;
+        "get-policy-details": string;
+        "delete-policy": string;
+        "list-policies": string;
+        "assign-policy-to-role": string;
+        "remove-policy-from-role": string;
+        "update-role-assigned-policy-details": string;
+        "list-role-assigned-policies": string;
+        "assign-permission-to-policy": string;
+        "remove-permission-from-policy": string;
+        "update-policy-assigned-permission-details": string;
+        "list-policy-assigned-permissions": string;
+        "list-policies-with-permission": string;
+        "add-policy-permission-rule": string;
+        "remove-policy-permission-rule": string;
+        "list-policy-permission-rules": string;
+        "get-media-item": string;
+        "trigger-media-item-processing": string;
+        "list-cors-origins": string;
+        "create-cors-origin": string;
+        "delete-cors-origin": string;
+        "list-platform-scoped-modules": string;
+        "list-workspace-scoped-modules": string;
+        "list-module-constraints": string;
+        "list-module-permissions": string;
+        "get-user-profile": string;
+        "create-user": string;
+        "update-user-profile": string;
+        "delete-user-profile": string;
+        "create-workspace": string;
+        "list-workspaces": string;
+        "update-workspace": string;
+        "add-workspace-module-constraint": string;
+        "change-workspace-root-user": string;
+        "add-module-to-workspace": string;
+        "remove-module-from-workspace": string;
+        "list-workspace-modules": string;
+        "list-workspace-module-constraints": string;
+        "get-workspace": string;
+    };
     "common/settings": {
         heading: string;
         theme: {
@@ -193,6 +483,431 @@ export interface I18nResources {
                 en: string;
                 fr: string;
             };
+        };
+    };
+    "platform/core": {
+        "user-info": string;
+        appName: string;
+        nav: {
+            primaryAriaLabel: string;
+            items: {
+                home: string;
+                users: string;
+                cors: string;
+                modules: string;
+                workspaces: string;
+            };
+            openMenuAriaLabel: string;
+            menuTooltip: string;
+            openSettingsAriaLabel: string;
+            settingsTooltip: string;
+            accountMenuAriaLabel: string;
+            accountProfile: string;
+        };
+        routes: {
+            titles: {
+                home: string;
+            };
+        };
+        home: {
+            welcome: string;
+            welcomeUser: string;
+            subtitle: string;
+            sectionsTitle: string;
+            quickActions: {
+                newWorkspace: string;
+                newUser: string;
+                newCors: string;
+            };
+            cards: {
+                workspaces: {
+                    description: string;
+                };
+                users: {
+                    description: string;
+                };
+                modules: {
+                    description: string;
+                };
+                cors: {
+                    description: string;
+                };
+            };
+        };
+        requireAuth: {
+            eyebrow: string;
+            heading: string;
+            description: string;
+            highlights: {
+                identity: string;
+                workspaces: string;
+                preferences: string;
+            };
+            actionNote: string;
+            signIn: string;
+        };
+        authActions: {
+            signIn: string;
+            signOut: string;
+            copyIdToken: string;
+            idTokenMissing: string;
+            idTokenCopied: string;
+            idTokenCopyFailed: string;
+        };
+    };
+    "platform/cors-action-errors": {
+        "cors-origin-exists": string;
+        "cors-origin-not-found": string;
+    };
+    "platform/cors": {
+        routes: {
+            titles: {
+                list: string;
+                "new": string;
+            };
+        };
+        common: {
+            loading: string;
+            retry: string;
+            cancel: string;
+            delete: string;
+        };
+        list: {
+            title: string;
+            description: string;
+            createButton: string;
+            listAriaLabel: string;
+            searchPlaceholder: string;
+            searchAriaLabel: string;
+            orderLabel: string;
+            order: {
+                desc: string;
+                asc: string;
+            };
+            addedMeta: string;
+            deleteActionAriaLabel: string;
+            deleteActionTooltip: string;
+            emptyTitle: string;
+            emptyDescription: string;
+            emptySearchTitle: string;
+            emptySearchDescription: string;
+            clearFilters: string;
+            loadMore: string;
+            deleteModal: {
+                title: string;
+                confirmDescription: string;
+            };
+            deletedSuccess: string;
+        };
+        "new": {
+            title: string;
+            description: string;
+            cardTitle: string;
+            cardDescription: string;
+            originLabel: string;
+            originPlaceholder: string;
+            originDescription: string;
+            submitButton: string;
+            createdSuccess: string;
+        };
+    };
+    "platform/modules": {
+        routes: {
+            titles: {
+                platform: string;
+                workspace: string;
+                permissions: string;
+                constraints: string;
+            };
+        };
+        common: {
+            loading: string;
+            retry: string;
+            loadMore: string;
+            close: string;
+            orderLabel: string;
+            order: {
+                desc: string;
+                asc: string;
+            };
+        };
+        catalog: {
+            title: string;
+            description: string;
+            tabsAriaLabel: string;
+            tabs: {
+                platform: string;
+                workspace: string;
+            };
+            listAriaLabel: string;
+            emptyTitle: string;
+            emptyDescription: string;
+        };
+        detail: {
+            title: string;
+            tabsAriaLabel: string;
+            tabs: {
+                permissions: string;
+                constraints: string;
+            };
+            permissions: {
+                listAriaLabel: string;
+                searchAriaLabel: string;
+                searchPlaceholder: string;
+                scopeLabel: string;
+                scope: {
+                    platform: string;
+                    workspace: string;
+                };
+                keyDisplayLabel: string;
+                codeLabel: string;
+                keyLabel: string;
+                copyKeyAriaLabel: string;
+                copyKeyTooltip: string;
+                keyCopied: string;
+                keyCopyFailed: string;
+                codeInputLabel: string;
+                copyCodeAriaLabel: string;
+                copyCodeTooltip: string;
+                codeCopied: string;
+                codeCopyFailed: string;
+                resourcesLabel: string;
+                noRequiredResources: string;
+                infoActionAriaLabel: string;
+                infoActionTooltip: string;
+                emptyTitle: string;
+                emptyDescription: string;
+                emptySearchTitle: string;
+                emptySearchDescription: string;
+                clearSearch: string;
+            };
+            constraints: {
+                listAriaLabel: string;
+                keyDisplayLabel: string;
+                codeLabel: string;
+                keyLabel: string;
+                copyKeyAriaLabel: string;
+                copyKeyTooltip: string;
+                keyCopied: string;
+                keyCopyFailed: string;
+                codeInputLabel: string;
+                copyCodeAriaLabel: string;
+                copyCodeTooltip: string;
+                codeCopied: string;
+                codeCopyFailed: string;
+                infoActionAriaLabel: string;
+                infoActionTooltip: string;
+                emptyTitle: string;
+                emptyDescription: string;
+            };
+        };
+    };
+    "platform/user-action-errors": {
+        "user-not-found": string;
+        "user-already-exists": string;
+    };
+    "platform/users": {
+        routes: {
+            titles: {
+                list: string;
+                "new": string;
+                detail: string;
+                edit: string;
+            };
+        };
+        common: {
+            loading: string;
+            retry: string;
+            cancel: string;
+            remove: string;
+            notAvailable: string;
+        };
+        list: {
+            title: string;
+            description: string;
+            createButton: string;
+            listAriaLabel: string;
+            searchPlaceholder: string;
+            searchAriaLabel: string;
+            searchByLabel: string;
+            searchBy: {
+                name: string;
+                email: string;
+            };
+            orderLabel: string;
+            order: {
+                desc: string;
+                asc: string;
+            };
+            emptyTitle: string;
+            emptyDescription: string;
+            emptySearchTitle: string;
+            emptySearchDescription: string;
+            clearFilters: string;
+            loadMore: string;
+            joinedMeta: string;
+        };
+        "new": {
+            title: string;
+            description: string;
+            cardTitle: string;
+            cardDescription: string;
+            emailDescription: string;
+            nameDescription: string;
+            submitButton: string;
+            createdSuccess: string;
+        };
+        detail: {
+            editButton: string;
+            infoHeading: string;
+            joinedLabel: string;
+        };
+        edit: {
+            title: string;
+            description: string;
+            avatar: {
+                title: string;
+                description: string;
+                chooseButton: string;
+                changeButton: string;
+                uploadButton: string;
+                clearButton: string;
+                removeButton: string;
+                uploadingProgressAriaLabel: string;
+                uploadSuccess: string;
+                removedSuccess: string;
+                invalidFileType: string;
+                deleteModal: {
+                    title: string;
+                    confirmDescription: string;
+                };
+            };
+            details: {
+                title: string;
+                description: string;
+                nameDescription: string;
+                dobDescription: string;
+                aboutPlaceholder: string;
+                saveButton: string;
+                updatedSuccess: string;
+            };
+        };
+    };
+    "platform/workspaces": {
+        title: string;
+        search: string;
+        empty: string;
+        loading: string;
+        retry: string;
+        more: string;
+        cancel: string;
+        routes: {
+            titles: {
+                list: string;
+                create: string;
+                detail: string;
+                modules: string;
+                manageModule: string;
+                enableModule: string;
+            };
+        };
+        list: {
+            description: string;
+            emptyTitle: string;
+            emptyDescription: string;
+            emptySearchTitle: string;
+            emptySearchDescription: string;
+            createdMeta: string;
+        };
+        create: {
+            title: string;
+            subtitle: string;
+            createdSuccess: string;
+            detailsDescription: string;
+            rootDescription: string;
+            uploadingCoverTitle: string;
+            uploadingCoverDescription: string;
+            uploadingCover: string;
+            description: string;
+            cover: string;
+            retryCover: string;
+            skipCover: string;
+            namePlaceholder: string;
+            descriptionPlaceholder: string;
+            coverTitle: string;
+            coverHint: string;
+            changeCover: string;
+            removeCover: string;
+            coverPreview: string;
+            nameDescription: string;
+        };
+        details: {
+            title: string;
+            subtitle: string;
+            noDescription: string;
+            created: string;
+            date: string;
+            count: string;
+            users: string;
+            groups: string;
+            roles: string;
+            policies: string;
+        };
+        root: {
+            title: string;
+            description: string;
+            submit: string;
+            saved: string;
+            namePlaceholder: string;
+            emailPlaceholder: string;
+        };
+        modules: {
+            title: string;
+            enabled: string;
+            enabledShort: string;
+            enabledDescription: string;
+            enabledRowHint: string;
+            enabledSuccess: string;
+            available: string;
+            availableShort: string;
+            availableDescription: string;
+            availableRowHint: string;
+            filterLabel: string;
+            browseAvailable: string;
+            emptyEnabled: string;
+            emptyEnabledDescription: string;
+            emptyAvailable: string;
+            emptyAvailableDescription: string;
+            manage: string;
+            enable: string;
+            enableSubtitle: string;
+            disable: string;
+            confirmDisable: string;
+            disableEffect: string;
+            removedSuccess: string;
+            constraints: string;
+            constraintsCount: string;
+            noConstraints: string;
+            noConstraintsDescription: string;
+            noConstraintsToEnable: string;
+            limit: string;
+            setLimit: string;
+            noLimit: string;
+            unlimitedHint: string;
+            save: string;
+            saved: string;
+            invalidLimit: string;
+            moduleId: string;
+            limitPlaceholder: string;
+            alreadyEnabled: string;
+            alreadyEnabledDescription: string;
+        };
+        order: {
+            label: string;
+            newest: string;
+            oldest: string;
+            nameAsc: string;
+            nameDesc: string;
         };
     };
 }
