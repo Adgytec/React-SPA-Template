@@ -1,0 +1,94 @@
+.layout {
+    display: flex;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: clip;
+
+    /* The content beside the pane. */
+    > :not(.slot) {
+        flex: 1 1 0;
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+}
+
+/* Panes are flex items of the layout. */
+.slot {
+    display: contents;
+}
+
+/*
+ * Beside the content the pane keeps its full width and slides in, and the
+ * content narrows as its space grows, so the pane's content is never squeezed.
+ * An app sets `--pane-gap` for the space left after the pane. Transitions only
+ * run while entering or exiting, so resizing the window is not animated.
+ */
+.pane {
+    flex: none;
+    min-block-size: 0;
+    --pane-max-size: 27.5rem; /* 440px */
+    --pane-size: clamp(25rem, 45%, var(--pane-max-size));
+    --pane-spatial: var(--md-sys-motion-expressive-default-spatial);
+    --pane-spatial-duration: var(
+        --md-sys-motion-expressive-default-spatial-duration
+    );
+    inline-size: var(--pane-size);
+    margin-inline-end: calc(-1 * var(--pane-size));
+
+    &[data-size="wide"] {
+        --pane-max-size: 40rem; /* 640px */
+    }
+
+    &[data-state="entering"],
+    &[data-state="entered"] {
+        margin-inline-end: var(--pane-gap, 0);
+    }
+
+    &[data-state="exiting"],
+    &[data-state="exited"] {
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-state="entering"],
+        &[data-state="exiting"] {
+            transition: margin-inline-end var(--pane-spatial-duration)
+                var(--pane-spatial);
+        }
+    }
+}
+
+/* Full page: a dialog over the window, sliding in. */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+}
+
+.modal {
+    flex: 1;
+    min-inline-size: 0;
+    --pane-spatial: var(--md-sys-motion-standard-default-spatial);
+    --pane-spatial-duration: var(
+        --md-sys-motion-standard-default-spatial-duration
+    );
+
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-entering] {
+            animation: pane-slide var(--pane-spatial-duration)
+                var(--pane-spatial);
+        }
+
+        &[data-exiting] {
+            animation: pane-slide var(--pane-spatial-duration)
+                var(--pane-spatial) reverse;
+        }
+    }
+}
+
+@keyframes pane-slide {
+    from {
+        translate: 100% 0;
+    }
+}

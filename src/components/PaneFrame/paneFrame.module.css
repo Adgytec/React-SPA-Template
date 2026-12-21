@@ -1,0 +1,77 @@
+.frame {
+    --pane-gap: var(--md-sys-layout-space-16);
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    margin-block: var(--md-sys-layout-space-16);
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-corner-radius-large);
+    outline: none;
+
+    &[data-compact] {
+        margin-block: 0;
+        block-size: 100%;
+        background-color: var(--md-sys-color-surface);
+        border-radius: 0;
+    }
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-sys-layout-space-16);
+    padding: var(--md-sys-layout-space-16) var(--md-sys-layout-space-16)
+        var(--md-sys-layout-space-12) var(--md-sys-layout-space-24);
+
+    h2 {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* The app bar's shadow falls over the scrolled content. */
+.app-bar {
+    z-index: 2;
+}
+
+.body {
+    position: relative;
+    z-index: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+    padding: var(--md-sys-layout-space-12) var(--md-sys-layout-space-24)
+        var(--md-sys-layout-space-24);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-sys-layout-space-12);
+    padding: var(--md-sys-layout-space-16) var(--md-sys-layout-space-24)
+        var(--md-sys-layout-space-24);
+}
+
+/* The content of the pane, which fades when it is switched while open. */
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-block-size: 0;
+    border-radius: inherit;
+
+    @media (prefers-reduced-motion: no-preference) {
+        &[data-state="entering"],
+        &[data-state="exiting"] {
+            transition: opacity
+                var(--md-sys-motion-expressive-fast-effects-duration)
+                var(--md-sys-motion-expressive-fast-effects);
+        }
+    }
+
+    &[data-state="exiting"],
+    &[data-state="exited"] {
+        opacity: 0;
+    }
+}
