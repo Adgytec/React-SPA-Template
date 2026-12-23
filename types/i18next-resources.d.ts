@@ -389,6 +389,7 @@ export interface I18nResources {
         name: string;
         about: string;
         dob: string;
+        moreActions: string;
     };
     "common/permissions": {
         "invite-user": string;
@@ -482,6 +483,448 @@ export interface I18nResources {
             selection: {
                 en: string;
                 fr: string;
+            };
+        };
+    };
+    "iam/action-errors": {
+        "name-already-exists": string;
+        "user-group-not-found": string;
+        "role-not-found": string;
+        "user-group-assigned-role-not-found": string;
+        "policy-not-found": string;
+        "role-assigned-policy-not-found": string;
+        "permission-not-found": string;
+        "permission-not-supported-by-workspace": string;
+        "policy-permission-limit-reached": string;
+        "missing-resource-identifier": string;
+        "unknown-resource-identifier": string;
+        "duplicate-resource-identifier": string;
+        "user-invite-not-found": string;
+        "user-invite-is-expired": string;
+        "user-invite-already-accepted": string;
+        "user-invite-cooldown-active": string;
+        "user-already-invited": string;
+        "user-already-in-workspace": string;
+        "user-disabled": string;
+        "user-invite-not-for-user": string;
+        "already-assigned": string;
+        "workspace-root-user": string;
+    };
+    "iam/core": {
+        "user-info": string;
+        appName: string;
+        retry: string;
+        nav: {
+            primaryAriaLabel: string;
+            sections: {
+                general: string;
+                platform: string;
+                workspaces: string;
+            };
+            items: {
+                home: string;
+                invites: string;
+            };
+            openMenuAriaLabel: string;
+            menuTooltip: string;
+            openSettingsAriaLabel: string;
+            settingsTooltip: string;
+            accountMenuAriaLabel: string;
+            accountProfile: string;
+        };
+        routes: {
+            titles: {
+                home: string;
+                invites: string;
+                workspace: string;
+                users: string;
+                userInvites: string;
+                userDetail: string;
+                userGroups: string;
+                userGroup: string;
+                roles: string;
+                role: string;
+                policies: string;
+                policy: string;
+            };
+        };
+        requireAuth: {
+            eyebrow: string;
+            heading: string;
+            description: string;
+            highlights: {
+                identity: string;
+                access: string;
+                preferences: string;
+            };
+            actionNote: string;
+            signIn: string;
+        };
+        invites: {
+            title: string;
+            description: string;
+            loading: string;
+            emptyTitle: string;
+            emptyDescription: string;
+            accept: string;
+            open: string;
+            expired: string;
+            acceptedSuccess: string;
+            order: {
+                label: string;
+                newest: string;
+                oldest: string;
+            };
+            meta: {
+                accepted: string;
+                expires: string;
+                expired: string;
+            };
+        };
+        workspaces: {
+            subtitle: string;
+            loading: string;
+            errors: {
+                "workspace-not-found": string;
+                "module-not-found": string;
+            };
+            details: {
+                title: string;
+                overview: string;
+                overviewSubtitle: string;
+                noDescription: string;
+                createdLabel: string;
+                createdAt: string;
+                metricsAriaLabel: string;
+                users: string;
+                groups: string;
+                roles: string;
+                policies: string;
+                count: string;
+            };
+            edit: {
+                button: string;
+                title: string;
+                subtitle: string;
+                nameLabel: string;
+                descriptionLabel: string;
+                saved: string;
+                namePlaceholder: string;
+                descriptionPlaceholder: string;
+            };
+            cover: {
+                button: string;
+                title: string;
+                description: string;
+                chooseButton: string;
+                changeButton: string;
+                uploadButton: string;
+                clearButton: string;
+                uploading: string;
+                uploadSuccess: string;
+                invalidFileType: string;
+            };
+            root: {
+                title: string;
+                subtitle: string;
+            };
+            modules: {
+                title: string;
+                enabled: string;
+                enabledSubtitle: string;
+                emptyTitle: string;
+                emptyDescription: string;
+                platformTitle: string;
+                platformSubtitle: string;
+                platformEmptyTitle: string;
+                platformEmptyDescription: string;
+                inspect: string;
+                moduleId: string;
+                sectionsAriaLabel: string;
+                orderLabel: string;
+                order: {
+                    desc: string;
+                    asc: string;
+                    keyDesc: string;
+                    keyAsc: string;
+                };
+                permissionsTitle: string;
+                searchPermissions: string;
+                searchPlaceholder: string;
+                clearSearch: string;
+                noPermissionsTitle: string;
+                noMatchingPermissionsTitle: string;
+                noMatchingPermissions: string;
+                noPermissionsDescription: string;
+                keyDisplayLabel: string;
+                permissionInfoAriaLabel: string;
+                permissionDetailsTooltip: string;
+                permissionKeyLabel: string;
+                permissionCodeLabel: string;
+                resourcesLabel: string;
+                noRequiredResources: string;
+                constraintsTitle: string;
+                noConstraintsTitle: string;
+                noConstraintsDescription: string;
+                limitDisplay: string;
+                constraintInfoAriaLabel: string;
+                constraintDetailsTooltip: string;
+                constraintKeyLabel: string;
+                constraintCodeLabel: string;
+                activeLimitLabel: string;
+                noLimit: string;
+                copyKeyAriaLabel: string;
+                copyKeyTooltip: string;
+                keyCopied: string;
+                keyCopyFailed: string;
+                copyCodeAriaLabel: string;
+                copyCodeTooltip: string;
+                codeCopied: string;
+                codeCopyFailed: string;
+                permissionPoliciesAriaLabel: string;
+                permissionPoliciesTooltip: string;
+            };
+        };
+        users: {
+            loading: string;
+            errors: {
+                "user-not-found": string;
+                "user-already-exists": string;
+            };
+            list: {
+                searchLabel: string;
+                searchByLabel: string;
+                searchBy: {
+                    name: string;
+                    email: string;
+                };
+                statusLabel: string;
+                status: {
+                    all: string;
+                    disabled: string;
+                };
+                orderLabel: string;
+                order: {
+                    newest: string;
+                    oldest: string;
+                    az: string;
+                    za: string;
+                };
+                empty: string;
+                addedOn: string;
+                disabledOn: string;
+            };
+            invite: {
+                button: string;
+                title: string;
+                submit: string;
+                activeForLabel: string;
+                sent: string;
+                namePlaceholder: string;
+                emailPlaceholder: string;
+                activeForPlaceholder: string;
+            };
+            invites: {
+                tab: string;
+                searchLabel: string;
+                empty: string;
+                revoke: string;
+                revoked: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            detail: {
+                date: string;
+                createdLabel: string;
+                statusActive: string;
+                statusDisabled: string;
+                enable: string;
+                disable: string;
+                remove: string;
+                enabledSuccess: string;
+                disabledSuccess: string;
+                removedSuccess: string;
+                confirmTitle: string;
+                confirmBody: string;
+                paneTitle: string;
+            };
+        };
+        userGroups: {
+            fields: {
+                description: string;
+                descriptionPlaceholder: string;
+                namePlaceholder: string;
+            };
+            create: {
+                button: string;
+                title: string;
+                submit: string;
+                success: string;
+            };
+            list: {
+                searchLabel: string;
+                empty: string;
+            };
+            detail: {
+                summary: string;
+            };
+            edit: {
+                button: string;
+                title: string;
+                success: string;
+            };
+            delete: {
+                button: string;
+                success: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            members: {
+                tab: string;
+                add: string;
+                submit: string;
+                added: string;
+                removed: string;
+                search: string;
+                empty: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            roles: {
+                assign: string;
+                submit: string;
+                assigned: string;
+                updated: string;
+                removed: string;
+                search: string;
+                none: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+        };
+        roles: {
+            namePlaceholder: string;
+            summary: string;
+            create: {
+                button: string;
+                title: string;
+                success: string;
+            };
+            edit: {
+                title: string;
+            };
+            delete: {
+                success: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            policies: {
+                assign: string;
+                assigned: string;
+                updated: string;
+                removed: string;
+                search: string;
+                none: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+        };
+        policies: {
+            namePlaceholder: string;
+            summary: string;
+            create: {
+                button: string;
+                title: string;
+                success: string;
+            };
+            edit: {
+                title: string;
+            };
+            delete: {
+                success: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            effect: {
+                allow: string;
+                deny: string;
+            };
+            permissions: {
+                title: string;
+                assign: string;
+                assigned: string;
+                updated: string;
+                removed: string;
+                search: string;
+                none: string;
+                noModules: string;
+                effect: string;
+                module: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            rules: {
+                title: string;
+                add: string;
+                added: string;
+                removed: string;
+                none: string;
+                notNeeded: string;
+                unavailable: string;
+                confirmTitle: string;
+                confirmBody: string;
+            };
+            identifiers: {
+                email: {
+                    label: string;
+                    placeholder: string;
+                };
+                userGroupName: {
+                    label: string;
+                };
+                roleName: {
+                    label: string;
+                };
+                policyName: {
+                    label: string;
+                };
+                permissionKey: {
+                    label: string;
+                    placeholder: string;
+                };
+            };
+            assign: {
+                permission: string;
+                access: string;
+                next: string;
+                selected: string;
+            };
+            usage: {
+                title: string;
+                none: string;
+            };
+        };
+        pane: {
+            close: string;
+            notFound: string;
+        };
+        home: {
+            greeting: string;
+            greetingNoName: string;
+            workspaces: {
+                title: string;
+                search: string;
+                loading: string;
+                empty: string;
+                noResults: string;
+                orderLabel: string;
+                order: {
+                    newest: string;
+                    oldest: string;
+                    az: string;
+                    za: string;
+                };
+                createdOn: string;
             };
         };
     };
@@ -583,6 +1026,8 @@ export interface I18nResources {
             order: {
                 desc: string;
                 asc: string;
+                originDesc: string;
+                originAsc: string;
             };
             addedMeta: string;
             deleteActionAriaLabel: string;
@@ -658,6 +1103,10 @@ export interface I18nResources {
                 scope: {
                     platform: string;
                     workspace: string;
+                };
+                order: {
+                    keyDesc: string;
+                    keyAsc: string;
                 };
                 keyDisplayLabel: string;
                 codeLabel: string;
@@ -738,6 +1187,10 @@ export interface I18nResources {
             order: {
                 desc: string;
                 asc: string;
+                nameDesc: string;
+                nameAsc: string;
+                emailDesc: string;
+                emailAsc: string;
             };
             emptyTitle: string;
             emptyDescription: string;
@@ -908,6 +1361,253 @@ export interface I18nResources {
             oldest: string;
             nameAsc: string;
             nameDesc: string;
+        };
+    };
+    "studio/action-errors": {
+        "name-already-exists": string;
+        "space-not-found": string;
+        "space-not-empty": string;
+        "invalid-space-kind": string;
+        limit: string;
+        "collection-not-found": string;
+        "allowed-types-not-extended": string;
+        "item-type-not-allowed": string;
+        "collection-item-not-found": string;
+    };
+    "studio/core": {
+        appName: string;
+        "user-info": string;
+        retry: string;
+        nav: {
+            primaryAriaLabel: string;
+            sections: {
+                general: string;
+                workspaces: string;
+            };
+            items: {
+                home: string;
+                spaces: string;
+            };
+            openMenuAriaLabel: string;
+            menuTooltip: string;
+            openSettingsAriaLabel: string;
+            settingsTooltip: string;
+            accountMenuAriaLabel: string;
+            accountProfile: string;
+        };
+        routes: {
+            titles: {
+                home: string;
+                spaces: string;
+                space: string;
+                collection: string;
+            };
+        };
+        requireAuth: {
+            eyebrow: string;
+            heading: string;
+            description: string;
+            highlights: {
+                identity: string;
+                content: string;
+                preferences: string;
+            };
+            actionNote: string;
+            signIn: string;
+        };
+        home: {
+            greeting: string;
+            greetingNoName: string;
+            workspaces: {
+                title: string;
+                search: string;
+                loading: string;
+                empty: string;
+                noResults: string;
+                orderLabel: string;
+                order: {
+                    newest: string;
+                    oldest: string;
+                    az: string;
+                    za: string;
+                };
+                createdOn: string;
+            };
+        };
+        spaces: {
+            title: string;
+            loading: string;
+            list: {
+                searchLabel: string;
+                empty: string;
+                noResults: string;
+            };
+            create: {
+                button: string;
+                title: string;
+                submit: string;
+                success: string;
+            };
+            edit: {
+                button: string;
+                title: string;
+                success: string;
+            };
+            delete: {
+                button: string;
+                heading: string;
+                body: string;
+                confirm: string;
+                success: string;
+            };
+            fields: {
+                namePlaceholder: string;
+                description: string;
+                descriptionPlaceholder: string;
+            };
+            detail: {
+                loading: string;
+                createdOn: string;
+                noDescription: string;
+                back: string;
+            };
+        };
+        pane: {
+            close: string;
+            notFound: string;
+        };
+        list: {
+            orderLabel: string;
+            order: {
+                newest: string;
+                oldest: string;
+                az: string;
+                za: string;
+            };
+        };
+        collections: {
+            title: string;
+            loading: string;
+            list: {
+                searchLabel: string;
+                empty: string;
+                noResults: string;
+            };
+            create: {
+                button: string;
+                title: string;
+                submit: string;
+                success: string;
+            };
+            edit: {
+                button: string;
+                title: string;
+                success: string;
+            };
+            delete: {
+                button: string;
+                heading: string;
+                body: string;
+                confirm: string;
+                success: string;
+            };
+            fields: {
+                namePlaceholder: string;
+                description: string;
+                descriptionPlaceholder: string;
+            };
+            detail: {
+                loading: string;
+                noDescription: string;
+                allowedTypes: string;
+            };
+            allowedTypes: {
+                label: string;
+                hint: string;
+                image: string;
+                video: string;
+                files: string;
+                other: string;
+                button: string;
+                title: string;
+                submit: string;
+                success: string;
+                imageHint: string;
+                videoHint: string;
+                filesHint: string;
+                any: string;
+            };
+        };
+        items: {
+            title: string;
+            loading: string;
+            empty: string;
+            untitled: string;
+            status: {
+                pending: string;
+                "validation-failed": string;
+                completed: string;
+                processing: string;
+                "processing-failed": string;
+                "processing-completed": string;
+            };
+            upload: {
+                button: string;
+                title: string;
+                choose: string;
+                drop: string;
+                hint: string;
+                submit: string;
+                success: string;
+                partial_one: string;
+                partial_other: string;
+                remove: string;
+                none: string;
+                reason: {
+                    type: string;
+                    size: string;
+                    count: string;
+                };
+                state: {
+                    done: string;
+                    failed: string;
+                };
+                preview: string;
+                removeFile: string;
+            };
+            edit: {
+                button: string;
+                title: string;
+                submit: string;
+                success: string;
+                label: string;
+                placeholder: string;
+            };
+            delete: {
+                button: string;
+                heading: string;
+                body: string;
+                confirm: string;
+                success: string;
+            };
+            view: {
+                title: string;
+                loading: string;
+                open: string;
+                noPreview: string;
+                details: {
+                    type: string;
+                    size: string;
+                    status: string;
+                    uploaded: string;
+                };
+                notReady: {
+                    pending: string;
+                    "validation-failed": string;
+                    processing: string;
+                    "processing-failed": string;
+                };
+            };
         };
     };
 }

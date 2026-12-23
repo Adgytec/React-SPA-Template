@@ -1,10 +1,11 @@
+import { LocaleProvider } from "@adgytec/adgytec-web-ui-components";
 import type { ReactNode } from "react";
-import { I18nProvider } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { qualifiedLngFor } from "@/i18n/formatters";
 
 /**
- * Bridges the active `i18next` locale into React Aria's `I18nProvider`.
+ * Bridges the active `i18next` locale into the `LocaleProvider` of the component
+ * library, which sets the language and direction of the components and the document.
  * Rendered inside a `<Suspense>` boundary since `useTranslation()` suspends
  * while the initial translation namespace is loading.
  *
@@ -18,5 +19,5 @@ export const AriaI18nBridge: React.FC<{ children?: ReactNode }> = ({
         ? qualifiedLngFor(i18n.resolvedLanguage)
         : undefined;
 
-    return <I18nProvider locale={locale}>{children}</I18nProvider>;
+    return <LocaleProvider locale={locale}>{children}</LocaleProvider>;
 };
