@@ -14,7 +14,8 @@ i18n.use(Backend)
         load: "languageOnly",
         fallbackLng: defaultLanguage,
         supportedLngs: supportedLanguageKeys,
-        ns: "common/errors/base",
+        // read by the shared components, so that no page waits for them later
+        ns: ["common/errors/base", "common/labels", "common/app"],
         defaultNS: "common/errors/base",
         backend: {
             loadPath: env.VITE_TRANSLATION_CDN,

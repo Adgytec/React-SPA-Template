@@ -1,4 +1,10 @@
 import {
+    getIdToken,
+    signInWithRedirect,
+    signOutWithRedirect,
+} from "@adgytec/adgytec-web-kit/auth";
+import { handleErrors } from "@adgytec/adgytec-web-kit/forms";
+import {
     Button,
     type ButtonProps,
     useSnackbarQueue,
@@ -6,12 +12,6 @@ import {
 import { AuthError } from "aws-amplify/auth";
 import { useState } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
-import {
-    getIdToken,
-    signInWithRedirect,
-    signOutWithRedirect,
-} from "@/utils/auth";
-import { handleErrors } from "@/utils/errors";
 
 type AsyncAuthButtonProps = Omit<ButtonProps, "isPending" | "onPress"> & {
     action: () => Promise<void>;

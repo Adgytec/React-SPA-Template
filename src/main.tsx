@@ -2,7 +2,6 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import "aws-amplify/auth/enable-oauth-listener";
 import "@/i18n/i18n.ts";
 import "@/integrations/amplify/amplify.ts";
 

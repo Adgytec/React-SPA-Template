@@ -1,3 +1,4 @@
+import { listenToAuth } from "@adgytec/adgytec-web-kit/auth";
 import {
     COLOR_ADGYTEC_BLUE,
     LoadingIndicator,
@@ -6,7 +7,6 @@ import {
     typography,
 } from "@adgytec/adgytec-web-ui-components";
 import { useQueryClient } from "@tanstack/react-query";
-import { Hub } from "aws-amplify/utils";
 import clsx from "clsx";
 import { type ReactNode, Suspense, useCallback, useEffect } from "react";
 import { RouterProvider } from "react-aria-components";
@@ -35,25 +35,16 @@ export const ApplicationProvider: React.FC<{ children?: ReactNode }> = ({
     }, []);
 
     useEffect(() => {
-        const stopListening = Hub.listen("auth", ({ payload }) => {
-            switch (payload.event) {
-                case "signedIn":
-                case "signedOut":
-                    queryClient.clear();
-                    void router.invalidate();
-                    break;
-                case "signInWithRedirect":
-                case "signInWithRedirect_failure":
-                case "tokenRefresh":
-                case "tokenRefresh_failure":
-                case "customOAuthState":
-                    break;
-            }
-        });
-
-        return () => {
-            stopListening();
+        const refresh = () => {
+            queryClient.clear();
+            void router.invalidate();
         };
+
+        return listenToAuth({
+            onSignedIn: refresh,
+            onSignedOut: refresh,
+            onReturn: (href) => void router.navigate({ href, replace: true }),
+        });
     }, [queryClient]);
 
     // React Aria interactive collection items (e.g. ListBoxItem) strip DOM onClick handlers

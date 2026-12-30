@@ -1,3 +1,4 @@
+import { isAuthenticated } from "@adgytec/adgytec-web-kit/auth";
 import { IconButton } from "@adgytec/adgytec-web-ui-components";
 import { createFileRoute } from "@tanstack/react-router";
 import clsx from "clsx";
@@ -5,7 +6,6 @@ import { SettingsIcon } from "lucide-react";
 import { SignInButton, SignOutButton } from "@/components/AuthButton";
 import { LinkButton } from "@/components/Link";
 import { Settings } from "@/components/Settings";
-import { isAuthenticated } from "@/utils/auth";
 
 /**
  * Root index route (`/`) rendering a starter preview with navigation,
